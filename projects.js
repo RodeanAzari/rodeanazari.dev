@@ -44,7 +44,7 @@ const PROJECTS = [
   {
     name: "Linux Latency Suite",
     repo: "linux-latency-suite",
-    image: "images/linux-latency-suite.webp",
+    image: "images/linux-latency-suite-knobs.webp",
     fit: "contain",
     description: "Where Linux latency comes from on a laptop: a C harness, 9 kernel configs × 3 reboots, PREEMPT_RT, and the SMI floor.",
   },
