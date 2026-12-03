@@ -4,10 +4,10 @@
 // fit: "contain" for wide charts/terminals that shouldn't be cropped.
 const PROJECTS = [
   {
-    name: "RISC-V RV32I TMR Core",
+    name: "RISCV-SOC with Fault Tolerance and ML Accelerator",
     repo: "riscv-rv32i-tmr-core",
-    image: "images/riscv-rv32i-tmr-core.webp",
-    description: "In-order 5-stage pipelined RV32I core with formal verification, a UVM/cocotb testbench, and a triple-modular-redundant fault-tolerant variant. Runs on the Arty A7.",
+    image: "images/riscv-doom-gameplay.webp",
+    description: "RISC-V SoC built from scratch in SystemVerilog that plays Doom and runs a tiny LLM on the Arty A7: a formally verified, UVM-checked RV32IM core with a TMR fault-tolerant variant, an INT8 systolic-array accelerator, DMA/AXI, DDR3 with a data cache, and a Sky130 GDSII layout.",
   },
   {
     name: "Meteor-M LRPT Receiver",
