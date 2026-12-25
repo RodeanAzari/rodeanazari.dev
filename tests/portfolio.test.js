@@ -449,6 +449,7 @@ describe("portfolio data and index.html wiring", () => {
       'src="audio-fx.js',
       'src="margin-game.js',
       'src="bg-circuit.js',
+      'href="RodeanAzariResume.pdf',
       "https://github.com/RodeanAzari",
       "https://www.linkedin.com/in/rodean-azari-1a262927a/",
       "mailto:rodeanazari@gmail.com",
@@ -704,14 +705,9 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.deepEqual(getProjectFocusKeys(byRepo("locationtransform")), ["software"]);
   });
 
-  it("wires the cookie-style vibe-coded projects gotcha banner without dismiss controls", () => {
+  it("does not ship the vibe-coded projects pop-up", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    assert.ok(html.includes('id="vibeBanner"'));
-    assert.ok(html.includes('id="vibeHideBtn"'));
-    assert.ok(!html.includes('id="vbClose"'), "dismiss × button must be removed");
-    assert.ok(!html.includes('id="vbDismissBtn"'), "Dismiss button must be removed");
-    assert.ok(html.includes("Click here to hide all vibe-coded projects."));
-    assert.ok(html.includes("None of these projects are vibe-coded."));
+    assert.ok(!/vibe|\bvb-/i.test(html), "pop-up markup, styles or script left in index.html");
   });
 
   it("uses animated GIFs as main card media with a static PiP overlay for animated repos", () => {
@@ -787,7 +783,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     const byRepo = (repo) => projects.find((p) => p.repo === repo || p.name === repo);
     assert.ok(getProjectDetail(byRepo("riscv-rv32i-tmr-core")).cardTitle.includes("DOOM"));
     assert.equal(getProjectDetail(byRepo("ccsds-meteor-lrpt-receiver")).cardTitle, "Real-Time Satellite RF Receiver");
-    assert.equal(getProjectDetail(byRepo("fpga-itch-orderbook")).cardTitle, "Ultra-Low-Latency HFT Market Order Book");
+    assert.equal(getProjectDetail(byRepo("fpga-itch-orderbook")).cardTitle, "Low-Latency NASDAQ ITCH Order Book");
     const showcaseSrc = fs.readFileSync(path.join(ROOT, "project-showcase.js"), "utf8");
     assert.ok(!showcaseSrc.includes('"card-cat'), "cards must not render bottom .card-cat tags");
 
@@ -825,7 +821,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(htmlBodyBlock && htmlBodyBlock[0].includes("scrollbar-width: none"), "html, body must set scrollbar-width: none");
     assert.ok(html.includes("html::-webkit-scrollbar") && html.includes("body::-webkit-scrollbar"), "must hide webkit page scrollbar");
     assert.ok(html.includes(".pm-body::-webkit-scrollbar") && html.includes(".pm-thumbs::-webkit-scrollbar"), "must hide webkit modal scrollbars");
-    assert.ok(html.includes('src="project-showcase.js?v=10"'), "index.html must load project-showcase.js?v=10");
+    assert.ok(html.includes('src="project-showcase.js?v=11"'), "index.html must load project-showcase.js?v=10");
 
     const pmNavBlock = html.match(/\.pm-nav\s*\{[\s\S]*?\}/);
     assert.ok(pmNavBlock && !pmNavBlock[0].includes("border-radius: 50%"), ".pm-nav must not be a soft rounded circle");

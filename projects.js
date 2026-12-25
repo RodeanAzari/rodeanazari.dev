@@ -52,7 +52,7 @@ const PROJECTS = [
     repo: "polytopia-engine",
     image: "images/polytopia-engine.webp",
     inProgress: true,
-    description: "AI for a Polytopia-like 4X game: a fast C++ simulator verified against Tribes, action-level MCTS, and a self-play network.",
+    description: "AI for a Polytopia-like 4X game: a fast C++ simulator verified against Tribes and action-level MCTS, with a self-play network planned.",
   },
   {
     name: "SerDes Lab",
@@ -60,7 +60,7 @@ const PROJECTS = [
     image: "images/serdes-lab.webp",
     fit: "contain",
     inProgress: true,
-    description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links: equalization, KP4 FEC, and post-FEC error statistics on an Arty A7.",
+    description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links on an Arty A7: equalization runs in hardware; KP4 FEC and post-FEC error statistics are in progress.",
   },
   {
     name: "FPGA Reed-Solomon Core",
