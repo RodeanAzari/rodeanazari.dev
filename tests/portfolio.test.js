@@ -449,11 +449,9 @@ describe("portfolio data and index.html wiring", () => {
       'src="audio-fx.js',
       'src="margin-game.js',
       'src="bg-circuit.js',
-      'href="Rodean_Azari_Resume.pdf"',
       "https://github.com/RodeanAzari",
       "https://www.linkedin.com/in/rodean-azari-1a262927a/",
       "mailto:rodeanazari@gmail.com",
-      "tel:",
     ]) {
       assert.ok(html.includes(token), `index.html missing ${token}`);
     }
@@ -464,6 +462,19 @@ describe("portfolio data and index.html wiring", () => {
       !socialMatch[1].includes('id="audioToggle"'),
       "audioToggle must live in the corner player, not .social-row"
     );
+  });
+
+  it("ships no placeholder phone number and no links to missing local files", () => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    assert.ok(!html.includes("+1000000"), "placeholder phone number must not ship");
+    const refs = [...html.matchAll(/\s(?:href|src)="([^"#]+)"/g)]
+      .map((m) => m[1])
+      .filter((u) => !/^(?:[a-z]+:|\/\/)/i.test(u));
+    assert.ok(refs.length > 5, "expected to find local references");
+    for (const ref of refs) {
+      const file = ref.split(/[?#]/)[0];
+      assert.ok(fs.existsSync(path.join(ROOT, file)), `index.html links to missing file ${file}`);
+    }
   });
 });
 
