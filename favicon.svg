@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Rodean Azari icon">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#143528"/>
+      <stop offset="68%" stop-color="#0d151d"/>
+      <stop offset="100%" stop-color="#0b0f14"/>
+    </radialGradient>
+    <linearGradient id="letterR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e3eef8"/>
+      <stop offset="100%" stop-color="#c4dcf2"/>
+    </linearGradient>
+    <linearGradient id="letterA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b4ffe2"/>
+      <stop offset="52%" stop-color="#5cf2b4"/>
+      <stop offset="100%" stop-color="#3ddc97"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="22" fill="url(#bg)"/>
+  <path fill="url(#letterR)" fill-rule="evenodd" d="M5 14 H44 C55.5 14 61 20.8 61 33.5 V43 C61 53.5 56.2 60.5 47.4 63.6 L62.5 114 H44.5 L31.2 67.5 H22 V114 H5 Z M22 30 V52.5 H39.5 C43.6 52.5 45.2 50 45.2 44.5 V38 C45.2 32.5 43.6 30 39.5 30 Z"/>
+  <path fill="url(#letterA)" fill-rule="evenodd" d="M85.5 14 H103.5 L123 114 H105.5 L101.6 92.5 H87.4 L83.5 114 H66 Z M94.5 39.5 L89.5 76.5 H99.5 Z"/>
+</svg>

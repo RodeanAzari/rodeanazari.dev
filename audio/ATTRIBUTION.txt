@@ -1,0 +1,16 @@
+Background Music (Custom Tracks)
+Encoded as 96 kbps VBR Opus inside WebM containers (48 kHz stereo, cover art
+stripped) for high audio quality, fast loading, and cross-browser support:
+- Cyber Intrusion (audio/cyber-intrusion.webm)
+- Data Phantom (audio/data-phantom.webm)
+- Ghost in Cache (audio/ghost-in-cache.webm)
+- Neon Intrusion (audio/neon-intrusion.webm)
+
+---
+
+Sound Effects (Original Custom-Synthesized Assets)
+All 10 Tron-inspired sci-fi sound effects in audio/sfx/ (hero-pop, hero-dock,
+section-in, scanline, switch-on, switch-off, stage-unlock, win, spark, and
+cursor-trace) were custom-synthesized via deterministic stereo 44.1 kHz PCM
+synthesis specifically for this site and encoded to 128 kbps stereo MP3 with
+limiter protection. No third-party samples are used.
