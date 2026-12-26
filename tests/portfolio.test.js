@@ -711,6 +711,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     const projects = vm.runInNewContext(`${code}\nPROJECTS;`);
     const live = projects.filter((p) => p.live || p.website);
     assert.deepEqual(Array.from(live, (p) => p.name).sort(), ["Floki", "Location Transform", "Northstake"]);
+    assert.equal(projects.find((p) => p.name === "Floki").website, "https://floki.ca");
     for (const p of live) assert.ok(!p.inProgress, `${p.name} would show WIP instead of LIVE`);
     const src = fs.readFileSync(path.join(ROOT, "project-showcase.js"), "utf8");
     assert.ok(src.includes("p.website || p.live"), "LIVE badge must honour the live flag");

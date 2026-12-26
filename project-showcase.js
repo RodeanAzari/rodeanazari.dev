@@ -1026,7 +1026,7 @@
       secBtn.href = p.website;
       secBtn.target = "_blank";
       secBtn.rel = "noopener";
-      secBtn.textContent = "Live Demo ↗";
+      secBtn.textContent = "Live Site ↗";
       els.foot.appendChild(secBtn);
     }
   }

@@ -88,7 +88,7 @@ const PROJECTS = [
     name: "Floki",
     repo: "floki",
     image: "images/floki-today.webp",
-    live: true,
+    website: "https://floki.ca",
     description: "Transit app for Western University students in London, Ontario: add your classes once, and it plans each trip, follows your bus and tells you when to leave.",
   },
   {
