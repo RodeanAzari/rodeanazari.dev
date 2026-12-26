@@ -780,14 +780,20 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
       "AlgoVerify",
       "floki",
     ];
+    // These cards show the project's own name; the rest show a descriptive title.
+    const namedCards = ["Northstake", "AlgoVerify", "Second Derivative", "Floki", "Polytopia Engine"];
+    for (const name of namedCards) {
+      assert.equal(getProjectDetail(projects.find((p) => p.name === name)).cardTitle, name);
+    }
     for (const p of projects) {
       const d = getProjectDetail(p);
-      assert.ok(d.cardTitle && d.cardTitle.length >= 24, `cardTitle too short for ${p.name}: ${d.cardTitle}`);
+      if (!namedCards.includes(p.name)) {
+        assert.ok(d.cardTitle && d.cardTitle.length >= 24, `cardTitle too short for ${p.name}: ${d.cardTitle}`);
+      }
       assert.ok(!/[()]/.test(d.cardTitle), `cardTitle must not contain parentheses for ${p.name}: ${d.cardTitle}`);
       assert.ok(!/fault-tolerant/i.test(d.cardTitle), `no filler adjective Fault-Tolerant: ${d.cardTitle}`);
       assert.ok(!/^live\s/i.test(d.cardTitle), `no filler adjective Live: ${d.cardTitle}`);
       assert.ok(!/weather/i.test(d.cardTitle), `no filler word Weather: ${d.cardTitle}`);
-      assert.notEqual(d.cardTitle, "Northstake");
       assert.notEqual(d.cardTitle, "Location Transform");
       assert.notEqual(d.cardTitle, "tb-common");
       if (p.repo && expandedRepos.includes(p.repo)) {
@@ -840,7 +846,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(htmlBodyBlock && htmlBodyBlock[0].includes("scrollbar-width: none"), "html, body must set scrollbar-width: none");
     assert.ok(html.includes("html::-webkit-scrollbar") && html.includes("body::-webkit-scrollbar"), "must hide webkit page scrollbar");
     assert.ok(html.includes(".pm-body::-webkit-scrollbar") && html.includes(".pm-thumbs::-webkit-scrollbar"), "must hide webkit modal scrollbars");
-    assert.ok(html.includes('src="project-showcase.js?v=14"'), "index.html must load project-showcase.js?v=14");
+    assert.ok(html.includes('src="project-showcase.js?v=15"'), "index.html must load project-showcase.js?v=15");
 
     const pmNavBlock = html.match(/\.pm-nav\s*\{[\s\S]*?\}/);
     assert.ok(pmNavBlock && !pmNavBlock[0].includes("border-radius: 50%"), ".pm-nav must not be a soft rounded circle");
