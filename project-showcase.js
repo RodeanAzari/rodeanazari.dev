@@ -11,7 +11,7 @@
   const TOOLTIP_HIDE_DELAY_MS = 90;
   const FOCUS_KEYS = [
     "fpga", "rtl", "rf-dsp", "aerospace", "embedded",
-    "linux", "hft", "ai-ml", "verification", "robotics", "software",
+    "linux", "quant-hft", "networking", "ai-ml", "verification", "robotics", "software",
   ];
 
   // Verified project telemetry & dual-image galleries curated from Rodean's repos/READMEs.
@@ -75,7 +75,7 @@
       displayTitle: "FPGA Market Order Book",
       cardTitle: "Low-Latency NASDAQ ITCH Order Book",
       category: "FPGA · HFT",
-      focus: ["fpga", "rtl", "hft"],
+      focus: ["fpga", "rtl", "quant-hft", "networking"],
       tags: ["SystemVerilog", "NASDAQ ITCH 5.0", "Ethernet/UDP", "BRAM"],
       metrics: [
         { label: "PROTOCOL", value: "ITCH 5.0" },
@@ -224,7 +224,7 @@
       displayTitle: "200G SerDes FPGA Lab",
       cardTitle: "200G PAM4 SerDes FPGA Link Emulator",
       category: "FPGA · SERDES",
-      focus: ["fpga", "rtl", "rf-dsp", "hft"],
+      focus: ["fpga", "rtl", "rf-dsp", "networking"],
       tags: ["SystemVerilog", "PAM4 802.3dj", "KP4 FEC", "Arty A7"],
       metrics: [
         { label: "TARGET LINK", value: "200 Gb/s" },
@@ -251,7 +251,7 @@
       displayTitle: "AlgoVerify",
       cardTitle: "Algorithmic Strategy Backtesting, Validation & Paper Trading",
       category: "PYTHON · QUANT",
-      focus: ["software"],
+      focus: ["quant-hft", "software"],
       tags: ["Python", "LEAN", "PostgreSQL", "Next.js"],
       metrics: [
         { label: "TEST GATES", value: "10" },
@@ -275,7 +275,7 @@
       displayTitle: "Second Derivative",
       cardTitle: "Market Risk, Drawdown & Volatility Forecasting Platform",
       category: "PYTHON · QUANT",
-      focus: ["software"],
+      focus: ["quant-hft", "software"],
       tags: ["Python", "DuckDB", "Backtesting", "Time Series"],
       metrics: [
         { label: "INDICATORS", value: "~170" },
@@ -369,7 +369,7 @@
       displayTitle: "FPGA Ethernet & UDP Core",
       cardTitle: "FPGA Ethernet MAC & UDP Stack IP Core",
       category: "RTL IP · NET",
-      focus: ["fpga", "rtl", "embedded", "hft"],
+      focus: ["fpga", "rtl", "embedded", "networking"],
       tags: ["SystemVerilog", "10/100 MAC", "UDP Stack", "MII"],
       metrics: [
         { label: "PHY", value: "10/100 MII" },

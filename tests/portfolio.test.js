@@ -674,7 +674,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     }
   });
 
-  it("maps all 11 header focus keys across all 16 projects and wires click-to-copy on heroName", () => {
+  it("maps all 12 header focus keys across all 16 projects and wires click-to-copy on heroName", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('id="focusLine"'));
     assert.ok(html.includes("heroCopySquish"));
@@ -696,13 +696,16 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
         covered.add(k);
       }
     }
-    assert.equal(covered.size, FOCUS_KEYS.length, "all 11 focus keys must be covered by at least one project");
+    assert.equal(covered.size, FOCUS_KEYS.length, "all 12 focus keys must be covered by at least one project");
 
     const byRepo = (repo) => projects.find((p) => p.repo === repo || p.name === repo);
     assert.deepEqual(getProjectFocusKeys(byRepo("riscv-rv32i-tmr-core")), ["fpga", "rtl", "aerospace", "embedded", "ai-ml", "verification"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("ccsds-meteor-lrpt-receiver")), ["fpga", "rtl", "rf-dsp", "aerospace", "embedded"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("linux-latency-suite")), ["embedded", "linux", "robotics"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("Northstake")), ["software"]);
+    const litBy = (key) => Array.from(projects.filter((p) => getProjectFocusKeys(p).includes(key)), (p) => p.repo).sort();
+    assert.deepEqual(litBy("quant-hft"), ["AlgoVerify", "fpga-itch-orderbook", "second-derivative"]);
+    assert.deepEqual(litBy("networking"), ["fpga-eth-core", "fpga-itch-orderbook", "serdes-lab"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("locationtransform")), ["software"]);
   });
 
@@ -851,7 +854,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(htmlBodyBlock && htmlBodyBlock[0].includes("scrollbar-width: none"), "html, body must set scrollbar-width: none");
     assert.ok(html.includes("html::-webkit-scrollbar") && html.includes("body::-webkit-scrollbar"), "must hide webkit page scrollbar");
     assert.ok(html.includes(".pm-body::-webkit-scrollbar") && html.includes(".pm-thumbs::-webkit-scrollbar"), "must hide webkit modal scrollbars");
-    assert.ok(html.includes('src="project-showcase.js?v=18"'), "index.html must load project-showcase.js?v=18");
+    assert.ok(html.includes('src="project-showcase.js?v=19"'), "index.html must load project-showcase.js?v=19");
 
     const pmNavBlock = html.match(/\.pm-nav\s*\{[\s\S]*?\}/);
     assert.ok(pmNavBlock && !pmNavBlock[0].includes("border-radius: 50%"), ".pm-nav must not be a soft rounded circle");
