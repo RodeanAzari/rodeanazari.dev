@@ -69,13 +69,13 @@ const PROJECTS = [
     repo: "AlgoVerify",
     image: "images/algoverify-trial.webp",
     inProgress: true,
-    description: "Local testing engine that tries to reject a trading strategy before the market does: every attempt is recorded before it runs, and a fixed series of gates checks for overfitting, luck and look-ahead.",
+    description: "Validation engine for algorithmic trading strategies on equity index, crypto and FX futures. Ten ordered gates cover data and look-ahead audits, hand-worked fidelity checks, a baseline of 10,000 random-entry strategies, cost stress, parameter robustness, walk-forward and overfitting tests, trial-adjusted significance, market regimes, Monte Carlo risk and a locked holdout. Around them: an append-only trial ledger, a parameter optimiser, a results viewer and paper trading.",
   },
   {
     name: "Second Derivative",
     repo: "second-derivative",
     inProgress: true,
-    description: "Measures US stock-market risk from about 170 indicators, tracks how it changes week to week, and tests every claim against history. A score for any past date uses only what was published by then.",
+    description: "Point-in-time market risk research platform built on 166 datasets and about 170 indicators. It covers correction, bear market, recession, bottoming and rebound scores, risk in 15 sectors, market regimes, historical analogs of past declines, portfolio drawdown simulation with margin loans and forced liquidation, and S&P 500 volatility forecasting, all tested against history.",
   },
   {
     name: "MARS Ground Station",

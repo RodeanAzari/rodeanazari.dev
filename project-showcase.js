@@ -249,7 +249,7 @@
     },
     AlgoVerify: {
       displayTitle: "AlgoVerify",
-      cardTitle: "AlgoVerify: Trading Strategy Audit Engine",
+      cardTitle: "AlgoVerify: Algorithmic Strategy Backtesting, Validation & Paper Trading",
       category: "PYTHON · QUANT",
       focus: ["software"],
       tags: ["Python", "LEAN", "PostgreSQL", "Next.js"],
@@ -259,7 +259,7 @@
         { label: "TRADING", value: "Paper Only" },
       ],
       highlights: [
-        "Runs each strategy through 10 ordered gates with pass marks fixed in advance: random-entry baseline, cost stress, overfitting, significance and a locked holdout. The verdict is the first gate it fails.",
+        "Pass marks are fixed before any run, gates run cheapest first, and the verdict is the first gate a strategy fails.",
         "Counts every attempt in an append-only, hash-chained ledger and raises the Sharpe ratio a strategy needs with each one.",
         "Tested on strategies known to have no edge: all 15 trials were rejected, 13 on synthetic data and 2 on real NQ futures data.",
         "In progress: index options, and a thirty-day paper-trading test on Interactive Brokers. No strategy has passed every gate yet.",
@@ -273,7 +273,7 @@
     },
     "second-derivative": {
       displayTitle: "Second Derivative",
-      cardTitle: "Second Derivative: Market Risk & Volatility Engine",
+      cardTitle: "Second Derivative: Market Risk, Drawdown & Volatility Forecasting Platform",
       category: "PYTHON · QUANT",
       focus: ["software"],
       tags: ["Python", "DuckDB", "Backtesting", "Time Series"],
