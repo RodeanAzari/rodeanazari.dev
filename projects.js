@@ -1,6 +1,7 @@
 // One entry per project. To add a project, add an object here.
 // The card links to github.com/RodeanAzari/<repo>, or to `link` if given.
 // image: path to a thumbnail in images/ (omit for a text placeholder).
+// live: true shows the LIVE badge without a separate `website` link.
 // fit: "contain" for wide charts/terminals that shouldn't be cropped.
 const PROJECTS = [
   {
@@ -25,6 +26,7 @@ const PROJECTS = [
     name: "Northstake",
     link: "https://northstake.ca",
     image: "images/northstake-home.webp",
+    live: true,
     description: "For Ontario contractors: reads the tender before you bid, keeps your company record ready for every prequalification form, and tracks every Construction Act date.",
   },
   {
@@ -61,6 +63,33 @@ const PROJECTS = [
     fit: "contain",
     inProgress: true,
     description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links: equalization, KP4 FEC, and post-FEC error statistics on an Arty A7.",
+  },
+  {
+    name: "AlgoVerify",
+    repo: "AlgoVerify",
+    image: "images/algoverify-trial.webp",
+    inProgress: true,
+    description: "Local testing engine that tries to reject a trading strategy before the market does: every attempt is recorded before it runs, and a fixed series of gates checks for overfitting, luck and look-ahead.",
+  },
+  {
+    name: "Second Derivative",
+    repo: "second-derivative",
+    inProgress: true,
+    description: "Measures US stock-market risk from about 170 indicators, tracks how it changes week to week, and tests every claim against history. A score for any past date uses only what was published by then.",
+  },
+  {
+    name: "MARS Ground Station",
+    repo: "MARS-Ground-Station",
+    image: "images/mars-ground-station-descent.webp",
+    inProgress: true,
+    description: "Terminal ground station in Rust for a student rocket's GPS tracker: telemetry over 915 MHz LoRa, go/no-go checks, flight recording and landing prediction, with no internet needed at the launch site.",
+  },
+  {
+    name: "Floki",
+    repo: "floki",
+    image: "images/floki-today.webp",
+    live: true,
+    description: "Transit app for Western University students in London, Ontario: add your classes once, and it plans each trip, follows your bus and tells you when to leave.",
   },
   {
     name: "FPGA Reed-Solomon Core",

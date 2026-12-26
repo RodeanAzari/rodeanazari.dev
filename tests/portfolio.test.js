@@ -412,11 +412,11 @@ describe("bg-circuit.js grid and routing helpers", () => {
 });
 
 describe("portfolio data and index.html wiring", () => {
-  it("loads 12 valid project entries with existing thumbnail files", () => {
+  it("loads 16 valid project entries with existing thumbnail files", () => {
     const code = fs.readFileSync(path.join(ROOT, "projects.js"), "utf8");
     const projects = vm.runInNewContext(`${code}\nPROJECTS;`);
 
-    assert.equal(projects.length, 12);
+    assert.equal(projects.length, 16);
     for (const p of projects) {
       assert.equal(typeof p.name, "string");
       assert.ok(p.name.length > 0);
@@ -658,11 +658,12 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(clickBlock[0].includes("hideProjectTooltip(true)"), "click must hide tooltip");
   });
 
-  it("provides clean titles without MOD codes and full metadata for all 12 projects", () => {
+  it("provides clean titles without MOD codes and full metadata for all 16 projects", () => {
     const code = fs.readFileSync(path.join(ROOT, "projects.js"), "utf8");
     const projects = vm.runInNewContext(`${code}\nPROJECTS;`);
-    assert.equal(Object.keys(PROJECT_DETAILS).length, 12);
+    assert.equal(Object.keys(PROJECT_DETAILS).length, 16);
     for (const p of projects) {
+      assert.ok(PROJECT_DETAILS[p.repo || p.name], `no PROJECT_DETAILS entry for ${p.name}`);
       const d = getProjectDetail(p);
       assert.equal(d.code, undefined, `must not include MOD code for ${p.name}`);
       assert.ok(d.displayTitle && d.displayTitle.length > 0 && !d.displayTitle.includes("//"), `bad title for ${p.name}`);
@@ -673,7 +674,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     }
   });
 
-  it("maps all 11 header focus keys across all 12 projects and wires click-to-copy on heroName", () => {
+  it("maps all 11 header focus keys across all 16 projects and wires click-to-copy on heroName", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('id="focusLine"'));
     assert.ok(html.includes("heroCopySquish"));
@@ -703,6 +704,16 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.deepEqual(getProjectFocusKeys(byRepo("linux-latency-suite")), ["embedded", "linux", "robotics"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("Northstake")), ["software"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("locationtransform")), ["software"]);
+  });
+
+  it("marks Floki, Northstake and Location Transform live, never live and in progress at once", () => {
+    const code = fs.readFileSync(path.join(ROOT, "projects.js"), "utf8");
+    const projects = vm.runInNewContext(`${code}\nPROJECTS;`);
+    const live = projects.filter((p) => p.live || p.website);
+    assert.deepEqual(Array.from(live, (p) => p.name).sort(), ["Floki", "Location Transform", "Northstake"]);
+    for (const p of live) assert.ok(!p.inProgress, `${p.name} would show WIP instead of LIVE`);
+    const src = fs.readFileSync(path.join(ROOT, "project-showcase.js"), "utf8");
+    assert.ok(src.includes("p.website || p.live"), "LIVE badge must honour the live flag");
   });
 
   it("does not ship the vibe-coded projects pop-up", () => {
@@ -745,6 +756,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(!serdesSel.primary.fit && !serdesSel.secondary.fit, "serdes-lab dual card split must fill edge-to-edge without contain letterbox");
     assert.equal(selectCardMedia(getProjectDetail(byRepo("Northstake")).gallery).mode, "single");
     assert.equal(selectCardMedia(getProjectDetail(byRepo("fpga-rs-core")).gallery).mode, "schematic");
+    assert.equal(selectCardMedia(getProjectDetail(byRepo("second-derivative")).gallery).mode, "schematic");
   });
 
   it("wraps modal gallery indices, expands photo galleries, uses contain fit, and sets descriptive cardTitles", () => {
@@ -765,6 +777,8 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
       "linux-latency-suite",
       "polytopia-engine",
       "serdes-lab",
+      "AlgoVerify",
+      "floki",
     ];
     for (const p of projects) {
       const d = getProjectDetail(p);
@@ -826,7 +840,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(htmlBodyBlock && htmlBodyBlock[0].includes("scrollbar-width: none"), "html, body must set scrollbar-width: none");
     assert.ok(html.includes("html::-webkit-scrollbar") && html.includes("body::-webkit-scrollbar"), "must hide webkit page scrollbar");
     assert.ok(html.includes(".pm-body::-webkit-scrollbar") && html.includes(".pm-thumbs::-webkit-scrollbar"), "must hide webkit modal scrollbars");
-    assert.ok(html.includes('src="project-showcase.js?v=13"'), "index.html must load project-showcase.js?v=13");
+    assert.ok(html.includes('src="project-showcase.js?v=14"'), "index.html must load project-showcase.js?v=14");
 
     const pmNavBlock = html.match(/\.pm-nav\s*\{[\s\S]*?\}/);
     assert.ok(pmNavBlock && !pmNavBlock[0].includes("border-radius: 50%"), ".pm-nav must not be a soft rounded circle");

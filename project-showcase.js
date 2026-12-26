@@ -247,6 +247,101 @@
         { src: "https://raw.githubusercontent.com/RodeanAzari/serdes-lab/main/docs/media/2026-11-07_phase-a_serdespy-overlay.png", caption: "Python link model overlaid on the serdespy reference", fit: "contain" },
       ],
     },
+    AlgoVerify: {
+      displayTitle: "AlgoVerify",
+      cardTitle: "Algorithmic Trading Strategy Audit Engine",
+      category: "PYTHON · QUANT",
+      focus: ["software"],
+      tags: ["Python", "LEAN", "PostgreSQL", "Next.js"],
+      metrics: [
+        { label: "TEST GATES", value: "10" },
+        { label: "NO-EDGE TRIALS", value: "15/15 Rejected" },
+        { label: "TRADING", value: "Paper Only" },
+      ],
+      highlights: [
+        "Runs each strategy through 10 ordered gates with pass marks fixed in advance: random-entry baseline, cost stress, overfitting, significance and a locked holdout. The verdict is the first gate it fails.",
+        "Counts every attempt in an append-only, hash-chained ledger and raises the Sharpe ratio a strategy needs with each one.",
+        "Tested on strategies known to have no edge: all 15 trials were rejected, 13 on synthetic data and 2 on real NQ futures data.",
+        "In progress: index options, and a thirty-day paper-trading test on Interactive Brokers. No strategy has passed every gate yet.",
+      ],
+      gallery: [
+        { src: "images/algoverify-trial.webp", caption: "A trial rejected at gate 00, with every trade on the price chart (synthetic prices)" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/AlgoVerify/main/docs/images/gate-evidence.png", caption: "Gate evidence: what each gate tested, the value it found and the pass mark (synthetic prices)", cardPosition: "left top" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/AlgoVerify/main/docs/images/ledger.png", caption: "The ledger: the Sharpe ratio needed rises with every trial (synthetic prices)" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/AlgoVerify/main/docs/images/optimiser.png", caption: "Parameter sweep: every cell counts as a trial, and the best single cell is never the suggestion (synthetic prices)" },
+      ],
+    },
+    "second-derivative": {
+      displayTitle: "Second Derivative",
+      cardTitle: "Stock Market Risk & Volatility Engine",
+      category: "PYTHON · QUANT",
+      focus: ["software"],
+      tags: ["Python", "DuckDB", "Backtesting", "Time Series"],
+      metrics: [
+        { label: "INDICATORS", value: "~170" },
+        { label: "DATASETS", value: "166" },
+        { label: "HOLDOUT", value: "Unopened" },
+      ],
+      highlights: [
+        "Point-in-time data store: engine code reads only what had been published by a given date, and a property test checks that future data never changes a past score.",
+        "Scores correction, bear-market and recession risk each week. No score beats all its baselines yet, so they are shown as percentiles, not probabilities.",
+        "Keeps the negative results: of 113 pre-registered market indicators, 2 earned a grade, 86 were rejected and 25 could not be tested.",
+        "In progress: rehearsing the one-time holdout test on 2000–2026 data. A web app comes after it.",
+      ],
+      schematicType: "risk",
+      gallery: [
+        { schematicType: "risk", caption: "Data sources → point-in-time store → scores → validation against history" },
+      ],
+    },
+    "MARS-Ground-Station": {
+      displayTitle: "MARS Rocket Ground Station",
+      cardTitle: "Rust Ground Station for Rocket Telemetry",
+      category: "RUST · AEROSPACE",
+      focus: ["aerospace", "software"],
+      tags: ["Rust", "Terminal UI", "915 MHz LoRa", "Landing Prediction"],
+      metrics: [
+        { label: "RADIO LINK", value: "915 MHz LoRa" },
+        { label: "PACKET RATE", value: "Every 2 s" },
+        { label: "RELEASE", value: "v0.1.0" },
+      ],
+      highlights: [
+        "Built for the GPS tracker that WE Rocketry's avionics sub-team is making for Launch Canada.",
+        "Writes every byte to disk before decoding it, so any flight can be replayed and exported as CSV, JSON and plots.",
+        "Predicts the landing area during descent: 40 m median error 30 s before landing, over 200 simulated flights.",
+        "Tested on simulated flights only so far. Next: the real tripod receiver.",
+      ],
+      gallery: [
+        { src: "images/mars-ground-station-descent.webp", caption: "Dashboard during descent: altitude, position, radio signal and predicted landing area (simulated flight)", cardPosition: "left top" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/MARS-Ground-Station/main/docs/images/go-no-go.png", caption: "Go/no-go screen for the pad: missing data is never GO (simulated flight)", cardPosition: "left top" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/MARS-Ground-Station/main/docs/images/altitude.svg", caption: "Altitude plot from the report export (simulated flight)", fit: "contain" },
+      ],
+    },
+    floki: {
+      displayTitle: "Floki",
+      cardTitle: "Student Transit App with Class Schedules",
+      category: "MOBILE · TRANSIT",
+      focus: ["software"],
+      tags: ["TypeScript", "React Native", "Fastify", "PostgreSQL"],
+      metrics: [
+        { label: "BUS CHECK", value: "Every 30 s" },
+        { label: "CITY", value: "London, ON" },
+        { label: "PLATFORM", value: "Android" },
+      ],
+      highlights: [
+        "Reads a class timetable from its PDF and plans each trip to the right stop for the building, including the walk and one transfer.",
+        "Follows London Transit's live data: if the bus is late the alert moves, and if it is cancelled Floki picks another.",
+        "No account, name, email or student number needed, and no analytics or advertising trackers.",
+        "The server is live and the Android app runs as a development build; it is not in the app stores yet. Not affiliated with London Transit or Western.",
+      ],
+      gallery: [
+        { src: "images/floki-today.webp", caption: "Today: when to leave, the bus to catch and a backup (made-up student, recorded bus data)", cardPosition: "center top" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/floki/main/docs/screenshots/map.png", caption: "Map: the live bus, the home stop and the route to campus (© OpenStreetMap contributors)" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/floki/main/docs/screenshots/wheres-my-bus.png", caption: "Where's my bus: how far away it is, and the stops in between" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/floki/main/docs/screenshots/trip.png", caption: "A trip step by step, from leaving home to arriving before class" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/floki/main/docs/screenshots/stops.png", caption: "The next buses from the home stop, live and scheduled" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/floki/main/docs/screenshots/schedule.png", caption: "Classes by day, with the bus to campus and the bus home" },
+      ],
+    },
     "fpga-rs-core": {
       displayTitle: "Reed-Solomon Error Decoder",
       cardTitle: "Reed-Solomon FEC SystemVerilog IP Core",
@@ -371,6 +466,31 @@
           `<circle class="sch-dot" cx="18" cy="82" r="3.2"/><circle class="sch-dot" cx="404" cy="142" r="3.2"/>` +
           `<text class="sch-cap" x="210" y="34">10/100 ETHERNET MAC + UDP CORE</text>` +
           `<text class="sch-cap" x="210" y="196">SHARED SUBMODULE · 3 FPGA SYSTEMS</text>` +
+        `</svg>`
+      );
+    }
+    if (type === "risk") {
+      return (
+        `<svg class="schematic-svg" viewBox="0 0 420 220" role="img" aria-label="Market risk engine pipeline schematic">` +
+          `<defs>` +
+            `<linearGradient id="sg-risk" x1="0" y1="0" x2="1" y2="1">` +
+              `<stop offset="0%" stop-color="#3ddc97" stop-opacity="0.26"/>` +
+              `<stop offset="100%" stop-color="#0b1815" stop-opacity="0.05"/>` +
+            `</linearGradient>` +
+          `</defs>` +
+          `<path class="sch-wire" d="M 96 110 H 118 M 200 110 H 222 M 304 110 H 326"/>` +
+          `<path class="sch-wire-dim" d="M 159 138 V 168 H 367 V 138"/>` +
+          `<rect class="sch-box" x="14" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
+          `<rect class="sch-box" x="118" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
+          `<rect class="sch-box" x="222" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
+          `<rect class="sch-box" x="326" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
+          `<text class="sch-lbl" x="55" y="106">INGEST</text><text class="sch-sub" x="55" y="122">27 sources</text>` +
+          `<text class="sch-lbl" x="159" y="106">STORE</text><text class="sch-sub" x="159" y="122">as-of date</text>` +
+          `<text class="sch-lbl" x="263" y="106">SCORES</text><text class="sch-sub" x="263" y="122">weekly</text>` +
+          `<text class="sch-lbl" x="367" y="106">VALIDATE</text><text class="sch-sub" x="367" y="122">vs history</text>` +
+          `<circle class="sch-dot" cx="118" cy="110" r="3.2"/><circle class="sch-dot" cx="222" cy="110" r="3.2"/><circle class="sch-dot" cx="326" cy="110" r="3.2"/>` +
+          `<text class="sch-cap" x="210" y="34">POINT-IN-TIME DATA · NO LOOK-AHEAD</text>` +
+          `<text class="sch-cap" x="210" y="196">CORRECTION · BEAR · RECESSION · VOLATILITY</text>` +
         `</svg>`
       );
     }
@@ -689,7 +809,7 @@
             `<div class="pm-head-left">` +
               `<span class="pm-led" aria-hidden="true"></span>` +
               `<span class="pm-cat mono" id="pmCat">FPGA</span>` +
-              `<span class="pm-counter mono" id="pmCounter">1 / 12</span>` +
+              `<span class="pm-counter mono" id="pmCounter">1 / 16</span>` +
             `</div>` +
             `<button type="button" class="pm-close mono" id="pmClose" aria-label="Close project popup">ESC ×</button>` +
           `</div>` +
@@ -1087,7 +1207,7 @@
         wip.className = "card-badge card-badge-wip mono";
         wip.textContent = "WIP";
         media.appendChild(wip);
-      } else if (p.website) {
+      } else if (p.website || p.live) {
         const live = document.createElement("span");
         live.className = "card-badge card-badge-live mono";
         live.textContent = "LIVE";
