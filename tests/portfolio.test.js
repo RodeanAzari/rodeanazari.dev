@@ -792,6 +792,11 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(viewerImgBlock, "missing .pm-viewer img rule");
     assert.ok(viewerImgBlock[0].includes("object-fit: contain"), ".pm-viewer img must use object-fit: contain");
     assert.ok(!viewerImgBlock[0].includes("object-fit: cover"), ".pm-viewer img must not crop with cover");
+    // An auto-height grid row grows to a tall image's natural height and clips it.
+    for (const cls of ["pm-viewer", "card-media-dual"]) {
+      const block = html.match(new RegExp(`\\.${cls}\\s*\\{[\\s\\S]*?\\}`));
+      assert.ok(block && block[0].includes("grid-template-rows: minmax(0, 1fr)"), `.${cls} must cap its row height so tall images fit`);
+    }
     assert.ok(html.includes(".pm-stage") && html.includes(".pm-nav"));
   });
 
