@@ -985,12 +985,9 @@
   .pm-thumbs {
     flex-shrink: 0;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
     padding-bottom: 2px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
   }
   .pm-thumb {
     flex: 0 0 92px;
@@ -1207,6 +1204,7 @@
     :root { --wrap-w: 948px; }
   }
   @media (max-width: 760px) {
+    .pm-thumb { flex-basis: 76px; height: 48px; }
     .wrap { padding: 0 18px; }
     header.site-header {
       flex-direction: column;

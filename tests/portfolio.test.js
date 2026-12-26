@@ -817,6 +817,10 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
       const block = html.match(new RegExp(`\\.${cls}\\s*\\{[\\s\\S]*?\\}`));
       assert.ok(block && block[0].includes("grid-template-rows: minmax(0, 1fr)"), `.${cls} must cap its row height so tall images fit`);
     }
+    // The row has no visible scrollbar, so a mouse cannot reach thumbnails that overflow it.
+    const thumbsBlock = html.match(/\.pm-thumbs\s*\{[\s\S]*?\}/);
+    assert.ok(thumbsBlock && thumbsBlock[0].includes("flex-wrap: wrap"), ".pm-thumbs must wrap so every image is reachable");
+    assert.ok(!/overflow(-x)?:/.test(thumbsBlock[0]), ".pm-thumbs must not hide thumbnails behind scrolling");
     assert.ok(html.includes(".pm-stage") && html.includes(".pm-nav"));
   });
 
