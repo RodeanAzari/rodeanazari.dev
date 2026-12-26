@@ -234,7 +234,8 @@
       highlights: [
         "Bit-true FPGA emulator of the digital half of a 200 Gb/s-per-lane IEEE 802.3dj PAM4 receiver.",
         "Runs real backplane channel responses through a 16-tap FFE and 1-tap DFE on Artix-7; board error counts equal the Python model's.",
-        "In progress: KP4 RS(544,514) decoding on the FPGA, to measure post-FEC error rates too rare for software simulation.",
+        "Decodes KP4 RS(544,514) FEC on the FPGA: on the 31.4 dB channel at 22 dB SNR, error bursts cause ~190× more codeword errors than independent errors would.",
+        "In progress: long error-rate runs (10⁸ codewords per point) and adaptive equalization.",
       ],
       gallery: [
         { src: "images/serdes-lab.webp", caption: "Pulse responses of the two IEEE 802.3dj backplane channels being emulated", cardPosition: "left center" },
@@ -260,7 +261,7 @@
       highlights: [
         "Parameterized SystemVerilog Reed-Solomon decoder supporting both GF(2⁸) CCSDS and GF(2¹⁰) 802.3 KP4 codes.",
         "Streams one symbol per clock cycle for continuous satellite and high-speed SerDes pipelines.",
-        "Released at tag rs-core-v1.0; used in the Meteor-M receiver, with SerDes Lab next.",
+        "Released at tag rs-core-v1.0; used in both the Meteor-M receiver and SerDes Lab.",
       ],
       schematicType: "rs",
       gallery: [

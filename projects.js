@@ -60,7 +60,7 @@ const PROJECTS = [
     image: "images/serdes-lab.webp",
     fit: "contain",
     inProgress: true,
-    description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links on an Arty A7: equalization runs in hardware; KP4 FEC and post-FEC error statistics are in progress.",
+    description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links: equalization, KP4 FEC, and post-FEC error statistics on an Arty A7.",
   },
   {
     name: "FPGA Reed-Solomon Core",
