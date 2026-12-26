@@ -24,7 +24,7 @@ const PROJECTS = [
   {
     name: "Northstake",
     link: "https://northstake.ca",
-    image: "images/northstake.webp",
+    image: "images/northstake-home.webp",
     description: "For Ontario contractors: reads the tender before you bid, keeps your company record ready for every prequalification form, and tracks every Construction Act date.",
   },
   {

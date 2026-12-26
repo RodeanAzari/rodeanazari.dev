@@ -115,7 +115,7 @@
         "Tracks statutory Ontario Construction Act deadlines automatically across active bids and projects.",
       ],
       gallery: [
-        { src: "images/northstake.webp", caption: "Northstake platform landing page for Ontario contractors" },
+        { src: "images/northstake-home.webp", caption: "Northstake platform landing page for Ontario contractors" },
       ],
     },
     locationtransform: {
