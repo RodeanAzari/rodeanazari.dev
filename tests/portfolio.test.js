@@ -702,7 +702,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.deepEqual(getProjectFocusKeys(byRepo("riscv-rv32i-tmr-core")), ["fpga", "rtl", "aerospace", "embedded", "ai-ml", "verification"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("ccsds-meteor-lrpt-receiver")), ["fpga", "rtl", "rf-dsp", "aerospace", "embedded"]);
     assert.deepEqual(getProjectFocusKeys(byRepo("linux-latency-suite")), ["embedded", "linux", "robotics"]);
-    assert.deepEqual(getProjectFocusKeys(byRepo("Northstake")), ["software"]);
+    assert.deepEqual(getProjectFocusKeys(byRepo("Northstake")), ["ai-ml", "software"]);
     const litBy = (key) => Array.from(projects.filter((p) => getProjectFocusKeys(p).includes(key)), (p) => p.repo).sort();
     assert.deepEqual(litBy("quant-hft"), ["AlgoVerify", "fpga-itch-orderbook", "second-derivative"]);
     assert.deepEqual(litBy("networking"), ["fpga-eth-core", "fpga-itch-orderbook", "serdes-lab"]);

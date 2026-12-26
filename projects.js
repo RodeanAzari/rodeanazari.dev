@@ -27,7 +27,7 @@ const PROJECTS = [
     link: "https://northstake.ca",
     image: "images/northstake-home.webp",
     live: true,
-    description: "For Ontario contractors: reads the tender before you bid, keeps your company record ready for every prequalification form, and tracks every Construction Act date.",
+    description: "For Ontario contractors: uses AI to read the tender and flag the risks before you bid, keeps your company record ready for every prequalification form, and tracks every Construction Act date.",
   },
   {
     name: "AlgoVerify",

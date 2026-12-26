@@ -102,7 +102,7 @@
       displayTitle: "Northstake",
       cardTitle: "Construction Tender & Compliance SaaS",
       category: "WEB · SAAS",
-      focus: ["software"],
+      focus: ["ai-ml", "software"],
       tags: ["Construction Tech", "Tender Analysis", "Compliance", "Web App"],
       metrics: [
         { label: "MARKET", value: "Ontario" },
@@ -110,7 +110,7 @@
         { label: "TRACKING", value: "Act Dates" },
       ],
       highlights: [
-        "Reads lengthy construction tender packages before bidding to surface key requirements and risks.",
+        "Uses AI (Claude) to read lengthy tender packages before bidding and flag key requirements and risks. A person checks each review before the contractor sees it.",
         "Keeps contractor company records organized and ready for repeatable prequalification forms.",
         "Tracks statutory Ontario Construction Act deadlines automatically across active bids and projects.",
       ],
