@@ -63,11 +63,12 @@ const PROJECTS = [
     description: "Transit app for Western University students in London, Ontario: add your classes once, and it plans each trip, follows your bus and tells you when to leave.",
   },
   {
-    name: "Linux Latency Suite",
-    repo: "linux-latency-suite",
-    image: "images/linux-latency-suite-knobs.webp",
+    name: "SerDes Lab",
+    repo: "serdes-lab",
+    image: "images/serdes-lab.webp",
     fit: "contain",
-    description: "Where Linux latency comes from on a laptop: a C harness, 9 kernel configs × 3 reboots, PREEMPT_RT, and the SMI floor.",
+    inProgress: true,
+    description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links: equalization, KP4 FEC, and post-FEC error statistics on an Arty A7.",
   },
   {
     name: "Location Transform",
@@ -77,12 +78,11 @@ const PROJECTS = [
     description: "Any place's border drawn with Fourier epicycles, built with Rust/WebAssembly and TypeScript.",
   },
   {
-    name: "SerDes Lab",
-    repo: "serdes-lab",
-    image: "images/serdes-lab.webp",
+    name: "Linux Latency Suite",
+    repo: "linux-latency-suite",
+    image: "images/linux-latency-suite-knobs.webp",
     fit: "contain",
-    inProgress: true,
-    description: "Bit-true FPGA emulator for 200 Gb/s PAM4 (802.3dj) links: equalization, KP4 FEC, and post-FEC error statistics on an Arty A7.",
+    description: "Where Linux latency comes from on a laptop: a C harness, 9 kernel configs × 3 reboots, PREEMPT_RT, and the SMI floor.",
   },
   {
     name: "Polytopia Engine",
