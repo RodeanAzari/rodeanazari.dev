@@ -39,6 +39,7 @@ const PROJECTS = [
   {
     name: "Second Derivative",
     repo: "second-derivative",
+    image: "images/second-derivative-dashboard.webp",
     inProgress: true,
     description: "Point-in-time market risk research platform built on 166 datasets and about 170 indicators. It covers correction, bear market, recession, bottoming and rebound scores, risk in 15 sectors, market regimes, historical analogs of past declines, portfolio drawdown simulation with margin loans and forced liquidation, and S&P 500 volatility forecasting, all tested against history.",
   },

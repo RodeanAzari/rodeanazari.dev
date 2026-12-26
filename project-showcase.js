@@ -286,11 +286,13 @@
         "Point-in-time data store: engine code reads only what had been published by a given date, and a property test checks that future data never changes a past score.",
         "Scores correction, bear-market and recession risk each week. No score beats all its baselines yet, so they are shown as percentiles, not probabilities.",
         "Keeps the negative results: of 113 pre-registered market indicators, 2 earned a grade, 86 were rejected and 25 could not be tested.",
-        "In progress: rehearsing the one-time holdout test on 2000–2026 data. A web app comes after it.",
+        "In progress: rehearsing the one-time holdout test on 2000–2026 data. A first version of the web app runs locally.",
       ],
-      schematicType: "risk",
       gallery: [
-        { schematicType: "risk", caption: "Data sources → point-in-time store → scores → validation against history" },
+        { src: "images/second-derivative-dashboard.webp", caption: "Dashboard: each score's level, how fast it is moving, and whether that is speeding up", cardPosition: "8% top" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/second-derivative/main/docs/images/level-calculator.png", caption: "Level calculator: the chance of the S&P 500 closing at a level by a date, from the model and as priced by options", cardPosition: "left center" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/second-derivative/main/docs/images/time-machine.png", caption: "Time machine: the dashboard as it stood on 16 October 1987, the Friday before the crash, using only what had been published by then" },
+        { src: "https://raw.githubusercontent.com/RodeanAzari/second-derivative/main/docs/images/volatility-outlook.png", caption: "Volatility outlook: the forecast beside implied and realised volatility. It has no tested skill beyond option prices" },
       ],
     },
     "MARS-Ground-Station": {
@@ -466,31 +468,6 @@
           `<circle class="sch-dot" cx="18" cy="82" r="3.2"/><circle class="sch-dot" cx="404" cy="142" r="3.2"/>` +
           `<text class="sch-cap" x="210" y="34">10/100 ETHERNET MAC + UDP CORE</text>` +
           `<text class="sch-cap" x="210" y="196">SHARED SUBMODULE · 3 FPGA SYSTEMS</text>` +
-        `</svg>`
-      );
-    }
-    if (type === "risk") {
-      return (
-        `<svg class="schematic-svg" viewBox="0 0 420 220" role="img" aria-label="Market risk engine pipeline schematic">` +
-          `<defs>` +
-            `<linearGradient id="sg-risk" x1="0" y1="0" x2="1" y2="1">` +
-              `<stop offset="0%" stop-color="#3ddc97" stop-opacity="0.26"/>` +
-              `<stop offset="100%" stop-color="#0b1815" stop-opacity="0.05"/>` +
-            `</linearGradient>` +
-          `</defs>` +
-          `<path class="sch-wire" d="M 96 110 H 118 M 200 110 H 222 M 304 110 H 326"/>` +
-          `<path class="sch-wire-dim" d="M 159 138 V 168 H 367 V 138"/>` +
-          `<rect class="sch-box" x="14" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
-          `<rect class="sch-box" x="118" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
-          `<rect class="sch-box" x="222" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
-          `<rect class="sch-box" x="326" y="82" width="82" height="56" rx="6" fill="url(#sg-risk)"/>` +
-          `<text class="sch-lbl" x="55" y="106">INGEST</text><text class="sch-sub" x="55" y="122">27 sources</text>` +
-          `<text class="sch-lbl" x="159" y="106">STORE</text><text class="sch-sub" x="159" y="122">as-of date</text>` +
-          `<text class="sch-lbl" x="263" y="106">SCORES</text><text class="sch-sub" x="263" y="122">weekly</text>` +
-          `<text class="sch-lbl" x="367" y="106">VALIDATE</text><text class="sch-sub" x="367" y="122">vs history</text>` +
-          `<circle class="sch-dot" cx="118" cy="110" r="3.2"/><circle class="sch-dot" cx="222" cy="110" r="3.2"/><circle class="sch-dot" cx="326" cy="110" r="3.2"/>` +
-          `<text class="sch-cap" x="210" y="34">POINT-IN-TIME DATA · NO LOOK-AHEAD</text>` +
-          `<text class="sch-cap" x="210" y="196">CORRECTION · BEAR · RECESSION · VOLATILITY</text>` +
         `</svg>`
       );
     }

@@ -757,7 +757,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(!serdesSel.primary.fit && !serdesSel.secondary.fit, "serdes-lab dual card split must fill edge-to-edge without contain letterbox");
     assert.equal(selectCardMedia(getProjectDetail(byRepo("Northstake")).gallery).mode, "single");
     assert.equal(selectCardMedia(getProjectDetail(byRepo("fpga-rs-core")).gallery).mode, "schematic");
-    assert.equal(selectCardMedia(getProjectDetail(byRepo("second-derivative")).gallery).mode, "schematic");
+    assert.equal(selectCardMedia(getProjectDetail(byRepo("second-derivative")).gallery).mode, "dual");
   });
 
   it("wraps modal gallery indices, expands photo galleries, uses contain fit, and sets descriptive cardTitles", () => {
@@ -779,6 +779,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
       "polytopia-engine",
       "serdes-lab",
       "AlgoVerify",
+      "second-derivative",
       "floki",
     ];
     // These cards lead with the project's own name, then a short description.
@@ -850,7 +851,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
     assert.ok(htmlBodyBlock && htmlBodyBlock[0].includes("scrollbar-width: none"), "html, body must set scrollbar-width: none");
     assert.ok(html.includes("html::-webkit-scrollbar") && html.includes("body::-webkit-scrollbar"), "must hide webkit page scrollbar");
     assert.ok(html.includes(".pm-body::-webkit-scrollbar") && html.includes(".pm-thumbs::-webkit-scrollbar"), "must hide webkit modal scrollbars");
-    assert.ok(html.includes('src="project-showcase.js?v=17"'), "index.html must load project-showcase.js?v=17");
+    assert.ok(html.includes('src="project-showcase.js?v=18"'), "index.html must load project-showcase.js?v=18");
 
     const pmNavBlock = html.match(/\.pm-nav\s*\{[\s\S]*?\}/);
     assert.ok(pmNavBlock && !pmNavBlock[0].includes("border-radius: 50%"), ".pm-nav must not be a soft rounded circle");
