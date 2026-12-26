@@ -100,7 +100,7 @@
     },
     Northstake: {
       displayTitle: "Northstake",
-      cardTitle: "Northstake: Construction Tender & Compliance SaaS",
+      cardTitle: "Construction Tender & Compliance SaaS",
       category: "WEB · SAAS",
       focus: ["software"],
       tags: ["Construction Tech", "Tender Analysis", "Compliance", "Web App"],
@@ -249,7 +249,7 @@
     },
     AlgoVerify: {
       displayTitle: "AlgoVerify",
-      cardTitle: "AlgoVerify: Algorithmic Strategy Backtesting, Validation & Paper Trading",
+      cardTitle: "Algorithmic Strategy Backtesting, Validation & Paper Trading",
       category: "PYTHON · QUANT",
       focus: ["software"],
       tags: ["Python", "LEAN", "PostgreSQL", "Next.js"],
@@ -273,7 +273,7 @@
     },
     "second-derivative": {
       displayTitle: "Second Derivative",
-      cardTitle: "Second Derivative: Market Risk, Drawdown & Volatility Forecasting Platform",
+      cardTitle: "Market Risk, Drawdown & Volatility Forecasting Platform",
       category: "PYTHON · QUANT",
       focus: ["software"],
       tags: ["Python", "DuckDB", "Backtesting", "Time Series"],
@@ -320,7 +320,7 @@
     },
     floki: {
       displayTitle: "Floki",
-      cardTitle: "Floki: Student Transit App with Class Schedules",
+      cardTitle: "Student Transit App with Class Schedules",
       category: "MOBILE · TRANSIT",
       focus: ["software"],
       tags: ["TypeScript", "React Native", "Fastify", "PostgreSQL"],

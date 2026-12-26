@@ -783,7 +783,7 @@ describe("project-showcase.js clean cards, large hover tooltip, and click-only m
       "floki",
     ];
     // These cards lead with the project's own name, then a short description.
-    const namedCards = ["Northstake", "AlgoVerify", "Second Derivative", "Floki", "Polytopia Engine"];
+    const namedCards = ["Polytopia Engine"];
     for (const name of namedCards) {
       const title = getProjectDetail(projects.find((p) => p.name === name)).cardTitle;
       assert.ok(title.startsWith(`${name}: `), `card title must start with "${name}: ", got: ${title}`);
