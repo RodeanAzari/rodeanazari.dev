@@ -100,7 +100,7 @@
     },
     Northstake: {
       displayTitle: "Northstake",
-      cardTitle: "Northstake",
+      cardTitle: "Northstake: Construction Tender & Compliance SaaS",
       category: "WEB · SAAS",
       focus: ["software"],
       tags: ["Construction Tech", "Tender Analysis", "Compliance", "Web App"],
@@ -196,7 +196,7 @@
     },
     "polytopia-engine": {
       displayTitle: "Polytopia Engine",
-      cardTitle: "Polytopia Engine",
+      cardTitle: "Polytopia Engine: C++20 MCTS Strategy Game AI",
       category: "C++ · AI / MCTS",
       focus: ["ai-ml", "software"],
       tags: ["C++20", "MCTS / PUCT", "Self-Play", "4X Simulator"],
@@ -249,7 +249,7 @@
     },
     AlgoVerify: {
       displayTitle: "AlgoVerify",
-      cardTitle: "AlgoVerify",
+      cardTitle: "AlgoVerify: Trading Strategy Audit Engine",
       category: "PYTHON · QUANT",
       focus: ["software"],
       tags: ["Python", "LEAN", "PostgreSQL", "Next.js"],
@@ -273,7 +273,7 @@
     },
     "second-derivative": {
       displayTitle: "Second Derivative",
-      cardTitle: "Second Derivative",
+      cardTitle: "Second Derivative: Market Risk & Volatility Engine",
       category: "PYTHON · QUANT",
       focus: ["software"],
       tags: ["Python", "DuckDB", "Backtesting", "Time Series"],
@@ -318,7 +318,7 @@
     },
     floki: {
       displayTitle: "Floki",
-      cardTitle: "Floki",
+      cardTitle: "Floki: Student Transit App with Class Schedules",
       category: "MOBILE · TRANSIT",
       focus: ["software"],
       tags: ["TypeScript", "React Native", "Fastify", "PostgreSQL"],
